@@ -45,6 +45,7 @@
     ../modules/keyboard.nix
     ../modules/display.nix
     ../modules/fonts.nix
+    ../modules/misc-usr-fixes.nix
     ## Application installation
     # System
     ../modules/packages.nix
