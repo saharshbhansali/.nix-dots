@@ -1,16 +1,18 @@
-{ nixpkgs, inputs, config, lib, pkgs, ... }@args:
-
 {
-
+  nixpkgs,
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+} @ args: {
   home.stateVersion = "24.11";
 
   home.username = "${args.username}";
   home.homeDirectory = "/home/${args.username}";
 
-
   ## Starting user services via systemd
   systemd.user.startServices = true;
-
 
   ## Import modules
   imports = [
@@ -18,8 +20,11 @@
     # System
     ../modules/hm-packages.nix
     ../modules/hm-programs.nix
+    ../modules/hm-secrets.nix
     ../modules/hm-flatpaks.nix
     ../modules/hm-devtools.nix
+    ../modules/hm-services.nix
+    ../modules/hm-containers.nix
     # Specific
     ../modules/hm-nvim.nix
     ../modules/hm-nushell.nix
@@ -39,8 +44,6 @@
     ../modules/hm-desktop-shortcuts.nix
   ];
 
-
   ## Configure home-manager
   # home-manager.backupFileExtension = "hm.bak";
-
 }

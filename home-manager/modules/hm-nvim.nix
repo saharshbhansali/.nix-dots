@@ -1,7 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
-
 {
-
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     inputs.nixvim.homeModules.nixvim
     inputs.nixCatsNvim.homeModules.default
@@ -12,8 +15,8 @@
     inputs.nixCatsNvim.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     inputs.nixCatsNvim.packages.${pkgs.stdenv.hostPlatform.system}.testnvim
     # inputs.nixCatsNvim.packages.${pkgs.stdenv.hostPlatform.system}.catsnvim
-    # inputs.nixPatchNvim.packages.${pkgs.stdenv.hostPlatform.system}.default
-    vimPlugins.nvim-treesitter.withAllGrammars
+    inputs.nixPatchNvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # vimPlugins.nvim-treesitter.withAllGrammars
     # vimPlugins.nvim-treesitter
   ];
 
@@ -353,5 +356,4 @@
   #     vim-dadbod-completion.enable = true;
   #   };
   # };
-
 }

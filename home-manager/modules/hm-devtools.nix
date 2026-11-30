@@ -1,10 +1,14 @@
-
-{ config, lib, pkgs, inputs, ... }:
-
 {
-
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}: {
   ## User level packages
   home.packages = with pkgs; [
+    # Omnix: improved DevEx on nixos - https://omnix.page
+    omnix
 
     # ## VS Code
     vscode-fhs
@@ -31,21 +35,33 @@
     # evil-helix
     # helix-gpt
 
-    ## AI editors
+    ## Code editors
     # code-cursor
     code-cursor-fhs
-    windsurf
     # zed-editor
     zed-editor-fhs
 
-    # AI code assistant
+    # AI tooling
+    docker-sbx
+    # inputs.hermes-agent.packages.${stdenv.hostPlatform.system}.default
+    chatgpt
     opencode
+    opencode-desktop
     claude-code
-    gpt-cli
-    # aider-chat
-    aider-chat-full
     cursor-cli
+    # devin-desktop # formerly: windsurf
+    # gpt-cli
+    # vimPlugins.opencode-nvim
+    # vimPlugins.claudecode-nvim
+    # aider-chat
+    # aider-chat-full
+    # cmux
+    herdr
 
+    # AWS CLI
+    awscli2
+
+    # Package management and audit
+    inputs.perplexityai-bumblebee.packages.${stdenv.hostPlatform.system}.default
   ];
-
 }
