@@ -289,13 +289,6 @@
       rose-pine-cursor
       # rose-pine-hyprcursor
 
-      ## Fonts
-      nerd-fonts.jetbrains-mono
-      nerd-fonts.droid-sans-mono
-      nerd-fonts.fira-code
-      nerd-fonts.caskaydia-cove
-      nerd-fonts.dejavu-sans-mono
-
       ## Unicode and globalization support
       icu
     ]
