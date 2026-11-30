@@ -44,6 +44,7 @@
     ../modules/secrets.nix
     ../modules/keyboard.nix
     ../modules/display.nix
+    ../modules/fonts.nix
     ## Application installation
     # System
     ../modules/packages.nix
