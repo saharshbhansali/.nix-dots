@@ -11,6 +11,13 @@
   # Enable containerization
   virtualisation.containers.enable = true;
 
+  # Waydroid - android emulation
+  virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+  # GPS/Location forwarding (waydroid)
+  services.geoclue2.enable = true;
+
   virtualisation = {
     podman = {
       enable = true;
@@ -88,6 +95,9 @@
     spice-gtk
     spice-protocol
     virtio-win
+
+    # Waydroid
+    waydroid-helper
 
     ## Kubernetes
     minikube
